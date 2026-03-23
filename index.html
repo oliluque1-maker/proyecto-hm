@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H&M Group - Hacia una Moda Sostenible | Nuestro Compromiso</title>
+    <style>
+        /* --- ESTILOS GENERALES (RESET) --- */
+        :root {
+            --color-principal: #2F4F2F; /* Verde bosque oscuro */
+            --color-secundario: #8B7355; /* Marrón madera */
+            --color-acento: #A3C1A3; /* Verde musgo pálido */
+            --color-fondo: #FDFCF9; /* Crema muy suave */
+            --color-texto: #333;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-container img {
+            height: 40px; /* Logo normal de H&M para el menú */
+        }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-weight: 300; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        nav a:hover { color: var(--color-principal); }
+
+        /* --- SECCIÓN HERO (PORTADA) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            /* Usamos la imagen generada como fondo desenfocado */
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('hm-logo-eco.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            margin-top: 80px; /* Espacio para el header fijo */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p { font-size: 1.2rem; font-weight: 300; max-width: 600px; margin: 0 auto; }
+
+        /* --- SECCIÓN PRINCIPAL: LOGO ECO --- */
+        .logo-revelation {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .main-eco-logo {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 50%; /* Mantiene la forma circular de la imagen */
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            margin-bottom: 50px;
+            transition: transform 0.5s ease;
+        }
+
+        .main-eco-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            font-family: var(--fuente-titulos);
+            font-size: 2.5rem;
+            color: var(--color-principal);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--color-secundario);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        /* --- SECCIÓN DE CONTENIDO: PILARES --- */
+        .pilares {
+            padding: 100px 50px;
+            background-color: var(--color-fondo);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pilar-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--color-acento);
+        }
+
+        .pilar-card h3 {
+            font-family: var(--fuente-titulos);
+            font-size: 1.8rem;
+            color: var(--color-principal);
+            margin-bottom: 20px;
+        }
+
+        .pilar-card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .icon-placeholder {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+        }
+
+        /* --- SECCIÓN DE DATOS (NÚMEROS) --- */
+        .numeros {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .numeros-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .numero-item h2 {
+            font-size: 3.5rem;
+            font-family: var(--fuente-titulos);
+        }
+
+        .numero-item p {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #f4f4f4;
+            padding: 50px;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        footer strong { color: var(--color-texto); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav ul { display: none; } /* En móvil simplificamos */
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .pilares { padding: 50px 20px; }
+            .numeros-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/H%26M-Logo.svg" alt="H&M Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#vision">Nuestra Visión</a></li>
+                <li><a href="#pilares">Materiales</a></li>
+                <li><a href="#circularidad">Circularidad</a></li>
+                <li><a href="#">Reporte 2024</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Cambiando la Moda,<br>Protegiendo el Planeta.</h1>
+            <p>H&M Group se compromete a liderar el cambio hacia un futuro de la moda circular y climáticamente positivo.</p>
+        </div>
+    </section>
+
+    <section id="vision" class="logo-revelation">
+        <div class="container">
+            <img src="hm-logo-eco.png" alt="H&M Group Sustainable Fashion Emblem" class="main-eco-logo">
+            
+            <h2 class="section-title">Más que un Logo, un Compromiso Raíz</h2>
+            <p class="subtitle">EST. 1947 | H&M GROUP SUSTAINABLE FASHION</p>
+            <div style="max-width: 700px; margin: 0 auto; text-align: left; color: #555;">
+                <p>Nuestra historia comenzó en 1947, pero nuestro futuro se define hoy. Entendemos que la industria de la moda enfrenta grandes desafíos medioambientales, y como uno de los minoristas más grandes del mundo, tenemos la responsabilidad y la oportunidad de generar un impacto positivo real.</p>
+                <br>
+                <p>El emblema que ves arriba, forjado en madera y musgo vivo, simboliza nuestra integración con la naturaleza. No es solo estética; representa nuestra meta de que cada prenda que producimos sea parte de un ciclo cerrado, respetando los ecosistemas y valorando los recursos finitos de la Tierra.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pilares" class="pilares">
+        
+        <div class="pilar-card">
+            <div class="icon-placeholder">🌿</div>
+            <h3>Materiales Innovadores</h3>
+            <p>Nuestra meta para 2030 es que el 100% de nuestros materiales sean reciclados o de origen sostenible. Estamos invirtiendo en alternativas como el algodón orgánico, el poliéster reciclado de botellas PET y nuevas fibras bio-basadas.</p>
+            <a href="#" style="color: var(--color-secundario); font-weight: bold;">Leer más →</a>
+        </div>
+
+        <div class="pilar-card">
+            <div class="icon-placeholder">🔄</div>
+            <h3>Circularidad Total</h3>
+            <p>Diseñamos pensando en la longevidad y la reciclabilidad. Fomentamos la circularidad a través de nuestros sistemas de recogida de ropa usada en tiendas, permitiendo que las prendas viejas se conviertan en nuevas fibras.</p>
+            <a href="#" style="color: var(--color-secundario); font-weight: bold;">Nuestras iniciativas →</a>
+        </div>
+
+        <div class="pilar-card">
+            <div class="icon-placeholder">💧</div>
+            <h3>Huella Climática</h3>
+            <p>Estamos reduciendo activamente nuestras emisiones de CO2 en toda la cadena de suministro. Nos esforzamos por lograr la neutralidad climática en nuestras operaciones y apoyamos la transición a energías renovables en nuestras fábricas socias.</p>
+            <a href="#" style="color: var(--color-secundario); font-weight: bold;">Datos de impacto →</a>
+        </div>
+
+    </section>
+
+    <section class="numeros">
+        <div class="numeros-grid">
+            <div class="numero-item">
+                <h2>84%</h2>
+                <p>Materiales de origen sostenible o reciclado (2023)</p>
+            </div>
+            <div class="numero-item">
+                <h2>100%</h2>
+                <p>Algodón orgánico, reciclado o de origen sostenible</p>
+            </div>
+            <div class="numero-item">
+                <h2>2040</h2>
+                <p>Meta para ser Climáticamente Positivos</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 <strong>H&M Group</strong>. Esta es una página de ejemplo conceptual centrada en la sostenibilidad.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">La imagen del emblema fue generada por IA para ilustrar un concepto visual de marca ecológica.</p>
+    </footer>
+
+</body>
+</html>
